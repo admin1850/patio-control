@@ -215,6 +215,8 @@ Siempre se escribe `AvisosLog`. Si están `WHATSAPP_TOKEN` y `WHATSAPP_PHONE_ID`
 
 El tablero de OT encola `ETR_VENCIDA` cuando el ETR ya venció (una vez por OT y día). La función programada `avisos-diario` corre `0 13 * * *` (07:00 hora del centro, UTC−6). Netlify la dispara con `{ "next_run" }`. A mano: `POST /api/avisos/resumen-diario`.
 
+La app no tiene pantalla de destinatarios. Si `AvisosSuscripciones` está vacía y no hay `AVISOS_WHATSAPP_TO` ni `AVISOS_EMAIL_TO`, el cron igual escribe el log con `canal=log` y no envía. El cron lee esa pestaña del Sheet; `patio_avisos_suscripciones` solo recibe la copia cuando `DATA_BACKEND=dual`. El alta está en `docs/avisos-suscripciones.md` (`POST /api/avisos/suscripciones` o `npm run seed:avisos`, que no escribe hasta `--apply`).
+
 | Variable | Uso |
 |----------|-----|
 | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` | WhatsApp Cloud API |
