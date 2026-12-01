@@ -1,0 +1,21 @@
+{
+  "ejemplo": true,
+  "suscripciones": [
+    {
+      "id": "ejemplo-resumen-whatsapp",
+      "tipo": "RESUMEN_DIARIO",
+      "yarda": "todas",
+      "canal": "whatsapp",
+      "destino": "+520000000000",
+      "activo": "SI"
+    },
+    {
+      "id": "ejemplo-todo-correo",
+      "tipo": "*",
+      "yarda": "calera",
+      "canal": "email",
+      "destino": "avisos@example.com",
+      "activo": "SI"
+    }
+  ]
+}
